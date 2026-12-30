@@ -1,5 +1,14 @@
 {% extends 'base.html' %}
 {% block content %}
-<h1>Find your account by email</h1>
-<form method="post">{% csrf_token %}{{ form.as_p }}<button>Continue</button></form>
+<section class="hero">
+  <div>
+    <small>LyrioFlix · Course library</small>
+    <h1>Films and series in one place</h1>
+    <p>Enter your email to sign in or create an account.</p>
+    <form method="post">{% csrf_token %}{{ form.as_p }}<button>Continue</button></form>
+  </div>
+</section>
+<h2>Find a title</h2><p>Browse recent additions and popular titles, or search the catalogue by name.</p>
+<h2>Choose an episode</h2><p>Open the series page for the full description and video links.</p>
+<h2>Return to your library</h2><p>Find previously visited titles in your watch history. Edit your profile or change your password from the navigation bar.</p>
 {% endblock %}

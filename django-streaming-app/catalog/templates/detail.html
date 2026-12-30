@@ -1,8 +1,19 @@
 {% extends 'base.html' %}
 {% block content %}
-<h1>{{ object.title }}</h1>
-{% if object.thumb %}<img width="240" src="{{ object.thumb.url }}" alt="">{% endif %}
-<p>{{ object.description }}</p>
-{% for episode in object.episodes.all %}<p><a href="{{ episode.video }}">{{ episode.title }}</a></p>{% endfor %}
+<section class="hero">
+  <div>
+    <small>{{ object.get_category_display }} · {{ object.views }} view{{ object.views|pluralize }}</small>
+    <h1>{{ object.title }}</h1>
+    {{ object.description|linebreaks }}
+    {% with first=object.episodes.first %}
+      {% if first %}<a class="action" href="{{ first.video }}">Play first episode</a>{% endif %}
+    {% endwith %}
+  </div>
+  {% if object.thumb %}<img src="{{ object.thumb.url }}" alt="">{% endif %}
+</section>
+<h2>Episodes</h2>
+{% for episode in object.episodes.all %}
+  <p><a href="{{ episode.video }}">Episode {{ forloop.counter }} · {{ episode.title }}</a></p>
+{% empty %}<p>Episodes will appear here when available.</p>{% endfor %}
 <h2>Related titles</h2>{% include "list.html" with items=related_movies %}
 {% endblock %}

@@ -1,6 +1,17 @@
 {% extends 'base.html' %}
 {% block content %}
-<h1>Recently added</h1>{% include "list.html" with items=recent_movies %}
+{% if featured_movie %}
+<section class="hero">
+  <div>
+    <small>Featured · {{ featured_movie.get_category_display }}</small>
+    <h1>{{ featured_movie.title }}</h1>
+    <p>{{ featured_movie.description|truncatewords:35 }}</p>
+    <a class="action" href="{% url 'catalog:detail' featured_movie.pk %}">Explore episodes</a>
+  </div>
+  {% if featured_movie.thumb %}<img alt="" src="{{ featured_movie.thumb.url }}">{% endif %}
+</section>
+{% else %}<h1>Your library</h1><p>The catalogue is empty. Add a title in the admin panel to get started.</p>{% endif %}
+<h2>Recently added</h2>{% include "list.html" with items=recent_movies %}
 <h2>Most viewed</h2>{% include "list.html" with items=popular_movies %}
 <h2>Watch history</h2>{% include "list.html" with items=user.watched.all %}
 {% endblock %}

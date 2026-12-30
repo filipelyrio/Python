@@ -59,9 +59,9 @@ class MovieDetail(LoginRequiredMixin, DetailView):
 
     def get_context_data(self, **kwargs):
         context = super(MovieDetail, self).get_context_data(**kwargs)
-        related_movies = self.model.objects.filter(category=self.get_object().category)[
-            :3
-        ]
+        related_movies = self.model.objects.filter(
+            category=self.object.category
+        ).exclude(pk=self.object.pk)[:3]
         context["related_movies"] = related_movies
         return context
 

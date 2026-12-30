@@ -1,5 +1,11 @@
-<ul>
+<ul class="shelf">
 {% for item in items %}
-<li><a href="{% url 'catalog:detail' item.pk %}">{{ item.title }}</a></li>
+  <li>
+    <a href="{% url 'catalog:detail' item.pk %}">
+      {% if item.thumb %}<img alt="" src="{{ item.thumb.url }}">{% else %}<span class="cover">{{ item.title|first }}</span>{% endif %}
+      {{ item.title }}
+    </a>
+    <small>{{ item.get_category_display }} · {{ item.views }} view{{ item.views|pluralize }}</small>
+  </li>
 {% empty %}<li>No titles found.</li>{% endfor %}
 </ul>

@@ -8,6 +8,21 @@
 body{max-width:54rem;margin:4rem auto;padding:0 1rem;background:#112036;color:#f3f7ff;font:1.1rem/1.6 system-ui}
 nav{display:flex;gap:1rem;flex-wrap:wrap;border-bottom:1px solid #536782;padding-bottom:1rem}
 a{color:#7be4cb}input,button{font:inherit;padding:.3rem;border-radius:.3rem}
+
+.hero {display:flex; align-items:center; gap:2rem; padding:2rem; margin-top:2rem;
+       background:linear-gradient(120deg,#173a52,#192740); border-radius:1rem}
+.hero img {width:42%; border-radius:.6rem}
+h1 {font-size:clamp(2rem,5vw,3rem); line-height:1.1; margin:.6em 0}
+small {display:block; color:#aad1e3}
+.shelf {list-style:none; display:flex; gap:1rem; overflow-x:auto; padding:.5rem 0 1rem;
+        scroll-snap-type:x proximity}
+.shelf li {flex:0 0 13rem; scroll-snap-align:start}
+.shelf img,.cover {display:grid; place-items:center; width:100%; aspect-ratio:16/9;
+                   object-fit:cover; background:#234861; font-size:2rem; border-radius:.5rem}
+.action,button {display:inline-block; background:#83ead3; color:#132634; text-decoration:none;
+                border:none; font-weight:bold; padding:.5rem 1rem; border-radius:.4rem}
+input {max-width:100%; box-sizing:border-box}
+@media(max-width:640px){.hero{display:block;padding:1rem}.hero img{width:100%;margin-top:1rem}}
 </style>
 </head>
 <body>{% include "navbar.html" %}<main>{% block content %}{% endblock %}</main></body>
