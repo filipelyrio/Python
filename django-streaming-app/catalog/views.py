@@ -1,9 +1,9 @@
-from django.shortcuts import redirect, reverse
-from .models import Movie, User
-from .forms import RegistrationForm, HomeForm
-from django.views.generic import ListView, DetailView, FormView, UpdateView
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.shortcuts import redirect, reverse
+from django.views.generic import DetailView, FormView, ListView, UpdateView
 
+from .forms import HomeForm, RegistrationForm
+from .models import Movie, User
 
 # Create your views here.
 
@@ -58,7 +58,7 @@ class MovieDetail(LoginRequiredMixin, DetailView):
         return super().get(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
-        context = super(MovieDetail, self).get_context_data(**kwargs)
+        context = super().get_context_data(**kwargs)
         related_movies = self.model.objects.filter(
             category=self.object.category
         ).exclude(pk=self.object.pk)[:3]

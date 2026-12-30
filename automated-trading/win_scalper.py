@@ -1,10 +1,11 @@
 """Historical WIN scalper exercise."""
 
+import time
+from datetime import datetime
+
 import MetaTrader5 as mt5
 import pandas as pd
-import time
 import pytz
-from datetime import datetime
 
 pd.set_option("display.max_columns", 500)
 pd.set_option("display.width", 1500)
@@ -101,7 +102,7 @@ def modify_buy(instrument, magic_number, quantity, price):
         "type_filling": mt5.ORDER_FILLING_RETURN,
     }
 
-    result = mt5.order_send(request)
+    mt5.order_send(request)
     return
 
 
@@ -129,7 +130,7 @@ def modify_sell(instrument, magic_number, quantity, price):
         "type_filling": mt5.ORDER_FILLING_RETURN,
     }
 
-    result = mt5.order_send(request)
+    mt5.order_send(request)
     return
 
 

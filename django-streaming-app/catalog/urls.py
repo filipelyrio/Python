@@ -1,6 +1,7 @@
-from django.urls import path, reverse_lazy
-from .views import Homepage, MovieList, MovieDetail, Search, Profile, Register
 from django.contrib.auth import views as auth_view
+from django.urls import path, reverse_lazy
+
+from .views import Homepage, MovieDetail, MovieList, Profile, Register, Search
 
 app_name = "catalog"
 

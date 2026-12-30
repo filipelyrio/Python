@@ -1,6 +1,7 @@
 from django.contrib import admin
-from .models import Movie, Episode, User
 from django.contrib.auth.admin import UserAdmin
+
+from .models import Episode, Movie, User
 
 fields = list(UserAdmin.fieldsets)
 fields.append(("History", {"fields": ("watched",)}))
