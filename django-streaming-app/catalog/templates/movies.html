@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Recently added</h1>{% include "list.html" with items=recent_movies %}
+<h2>Most viewed</h2>{% include "list.html" with items=popular_movies %}
+<h2>Watch history</h2>{% include "list.html" with items=user.watched.all %}
+{% endblock %}

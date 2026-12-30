@@ -1,0 +1,2 @@
+django-streaming-app/**/templates/**/*.html linguist-vendored
+django-streaming-app/templates/**/*.html linguist-vendored

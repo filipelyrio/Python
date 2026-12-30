@@ -1,0 +1,5 @@
+<ul>
+{% for item in items %}
+<li><a href="{% url 'catalog:detail' item.pk %}">{{ item.title }}</a></li>
+{% empty %}<li>No titles found.</li>{% endfor %}
+</ul>

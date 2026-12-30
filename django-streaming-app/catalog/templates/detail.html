@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ object.title }}</h1>
+{% if object.thumb %}<img width="240" src="{{ object.thumb.url }}" alt="">{% endif %}
+<p>{{ object.description }}</p>
+{% for episode in object.episodes.all %}<p><a href="{{ episode.video }}">{{ episode.title }}</a></p>{% endfor %}
+<h2>Related titles</h2>{% include "list.html" with items=related_movies %}
+{% endblock %}
